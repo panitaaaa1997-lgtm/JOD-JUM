@@ -1,0 +1,63 @@
+/* css/style.css: สไตล์รวม (ใช้ได้ทุกหน้า)
+   - มี Responsive (มือถือ/แท็บเล็ต) ตามเกณฑ์งาน
+*/
+:root{
+  --border:#eee;
+  --text:#111;
+  --muted:#666;
+  --bg:#fff;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family:'Kanit',sans-serif;
+  margin:0;
+  color:var(--text);
+  background:var(--bg);
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,92%);margin:0 auto}
+
+.site-header{
+  position:sticky;top:0;z-index:10;
+  background:#fff;border-bottom:1px solid var(--border);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{font-weight:700;letter-spacing:.2px}
+.nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav a{color:#222}
+.nav-user{color:var(--muted);font-size:.95rem}
+
+.site-main{padding:18px 0 40px}
+
+.card{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;background:#fff}
+.btn{display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.btn:hover{background:#fafafa}
+.btn-ghost{border-color:transparent}
+.btn-danger{border-color:#ffb3c7;color:#c8002b}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:12px;
+}
+.product{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  background:#fff;
+}
+.product-title{font-weight:600;margin:0 0 6px}
+.product-meta{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+.product-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ✅ Responsive */
+@media (max-width: 900px){
+  .grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 560px){
+  .grid{grid-template-columns:1fr}
+  .nav-wrap{align-items:flex-start}
+  .nav{gap:10px}
+  .site-main{padding:14px 0 34px}
+}
